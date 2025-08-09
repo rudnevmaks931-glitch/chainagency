@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Профессиональный калькулятор юнит-экономики | Chain</title>
+  <meta name="description" content="Расчет прибыли, маржи и рентабельности товаров на маркетплейсах">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="https://chainagency.ru/" target="_blank">
+        <div class="logo"></div>
+        <span>Chain agency </span>
+      </a>
+      <div class="header-actions">
+        <div class="badge">
+          <span>Wildberries • Ozon • Яндекс Маркет</span>
+          <span class="feature-badge">PRO</span>
+        </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+          <span>🌓</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Профессиональный калькулятор юнит-экономики для маркетплейсов</h1>
+      <p>Точный расчёт прибыли, маржи и рентабельности с учётом всех издержек. Сохраняйте сценарии, сравнивайте платформы и оптимизируйте бизнес.</p>
+    </section>
+
+    <div class="tabs">
+      <div class="tab active" data-tab="main">Основные параметры</div>
+      <div class="tab" data-tab="products">Товары</div>
+      <div class="tab" data-tab="dashboard">Аналитика</div>
+    </div>
+
+    <div class="tab-content" id="mainTab">
+      <div class="scenario-selector">
+        <select id="scenarioSelect">
+          <option value="">Выберите сценарий</option>
+          <option value="default">Стандартный</option>
+          <option value="black_friday">Черная пятница</option>
+          <option value="high_season">Высокий сезон</option>
+        </select>
+        <button class="btn sec" id="saveScenario">
+          <span>💾</span> Сохранить сценарий
+        </button>
+      </div>
+
+      <section class="grid">
+        <div class="card">
+          <div class="group">
+            <div class="group-header">
+              <div class="group-icon">📦</div>
+              <h3>Профиль продажи</h3>
+            </div>
+            <div class="row">
+              <div class="input-group">
+                <label>Маркетплейс</label>
+                <select id="mp">
+                  <option value="WB">Wildberries</option>
+                  <option value="OZON">Ozon</option>
+                  <option value="YM">Яндекс Маркет</option>
+                  <option value="CUSTOM">Свои значения</option>
+                </select>
+                <div class="hint">Выберите площадку, все тарифы выставляйте самостоятельно</div>
+              </div>
+              <div class="input-group">
+                <label>Модель работы</label>
+                <select id="model">
+                  <option value="FBO">FBO (склад маркетплейса)</option>
+                  <option value="FBS">FBS (свой склад)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="input-group">
+                <label>Цена продажи ₽</label>
+                <input id="price" type="number" min="0" step="0.01" value="1990">
+                <div class="hint">Цена товара до применения скидок</div>
+              </div>
+              <div class="input-group">
+                <label>Себестоимость (закуп) ₽</label>
+                <input id="cogs" type="number" min="0" step="0.01" value="650">
+                <div class="hint">Стоимость товара с учётом доставки до склада</div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="input-group">
+                <label>Скидка продавца %</label>
+                <input id="sellerDisc" type="number" min="0" max="100" step="0.1" value="10">
+              </div>
+              <div class="input-group">
+                <label>Реклама (TACoS) % </label>
+                <input id="adsPct" type="number" min="0" max="100" step="0.1" value="8">
+                <div class="hint">Процент бюджета на рекламу от оборота</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="group-header">
+              <div class="group-icon">📊</div>
+              <h3>Комиссии маркетплейса</h3>
+            </div>
+            <div class="row">
+              <div class="input-group">
+                <label>Комиссия категории %</label>
+                <input id="feePct" type="number" min="0" max="50" step="0.1" value="12">
+              </div>
+              <div class="input-group">
+                <label>Мин. комиссия за заказ ₽</label>
+                <input id="feeMin" type="number" min="0" step="0.01" value="0">
+              </div>
+            </div>
+            <div class="row">
+              <div class="input-group">
+                <label>Эквайринг %</label>
+                <input id="acquiringPct" type="number" min="0" max="10" step="0.1" value="1.5">
+                <div class="hint">Комиссия за приём платежей</div>
+              </div>
+              <div class="input-group">
+                <label>Прочие удержания ₽</label>
+                <input id="mpOther" type="number" min="0" step="0.01" value="0">
+                <div class="hint">Штрафы, услуги и дополнительные сборы</div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="input-group">
+                <label>Возврат комиссии при возврате %</label>
+                <input id="refundFeeBackPct" type="number" min="0" max="100" step="1" value="100">
+              </div>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="group-header">
+              <div class="group-icon">🚚</div>
+              <h3>Логистика и склад</h3>
+            </div>
+            <div class="row">
+              <div class="input-group">
+                <label>Вес, кг</label>
+                <input id="weight" type="number" min="0" step="0.001" value="0.5">
+              </div>
+              <div class="input-group">
+                <label>Габариты, см (Д×Ш×В)</label>
+                <div class="dimensions-grid">
+                  <input id="dimL" type="number" min="0" step="0.1" value="25" placeholder="Д">
+                  <input id="dimW" type="number" min="0" step="0.1" value="18" placeholder="Ш">
+                  <input id="dimH" type="number" min="0" step="0.1" value="8" placeholder="В">
+                </div>
+                <div class="hint">Для расчёта стоимости хранения</div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="input-group">
+                <label>Дней хранения</label>
+                <input id="volDays" type="number" min="0" step="1" value="15">
+              </div>
+              <div class="input-group">
+                <label>Хранение, ₽/м³/день</label>
+                <input id="storageRate" type="number" min="0" step="0.01" value="50">
+              </div>
+            </div>
+            <div class="row">
+              <div class="input-group">
+                <label>Доставка покупателю ₽</label>
+                <input id="lmBase" type="number" min="0" step="0.01" value="60">
+              </div>
+              <div class="input-group">
+                <label>Доставка: за кг, ₽/кг</label>
+                <input id="lmPerKg" type="number" min="0" step="0.01" value="20">
+              </div>
+            </div>
+            <div class="row">
+              <div class="input-group">
+                <label>Возврат: доставка ₽</label>
+                <input id="retShip" type="number" min="0" step="0.01" value="60">
+              </div>
+              <div class="input-group">
+                <label>Возврат: обработка ₽</label>
+                <input id="retProc" type="number" min="0" step="0.01" value="25">
+              </div>
+            </div>
+            <div class="row">
+              <div class="input-group">
+                <label>Приёмка/вход на склад ₽/шт</label>
+                <input id="inbound" type="number" min="0" step="0.01" value="7">
+              </div>
+              <div class="input-group">
+                <label>Маркировка/стикеры ₽</label>
+                <input id="labeling" type="number" min="0" step="0.01" value="3">
+              </div>
+            </div>
+            <div class="row">
+              <div class="input-group">
+                <label>Упаковка/комплектация ₽</label>
+                <input id="pack" type="number" min="0" step="0.01" value="12">
+              </div>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="group-header">
+              <div class="group-icon">🔄</div>
+              <h3>Возвраты и порча</h3>
+            </div>
+            <div class="row">
+              <div class="input-group">
+                <label>Доля возвратов %</label>
+                <input id="retRate" type="number" min="0" max="100" step="0.1" value="7">
+              </div>
+              <div class="input-group">
+                <label>Доля брака при возврате %</label>
+                <input id="writeOffPct" type="number" min="0" max="100" step="0.1" value="1">
+                <div class="hint">Часть возвратов, которые нельзя перепродать</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="group-header">
+              <div class="group-icon">📝</div>
+              <h3>Фикс-расходы и налоги</h3>
+            </div>
+            <div class="row">
+              <div class="input-group">
+                <label>Фикс-расходы в месяц ₽</label>
+                <input id="fixedMonthly" type="number" min="0" step="1" value="150000">
+                <div class="hint">Аренда, зарплаты, софт и другие расходы</div>
+              </div>
+              <div class="input-group">
+                <label>Заказов в месяц шт</label>
+                <input id="ordersMonthly" type="number" min="1" step="1" value="1000">
+              </div>
+            </div>
+            <div class="row">
+              <div class="input-group">
+                <label>Налоговый режим</label>
+                <select id="taxRegime">
+                  <option value="NONE">Без налога</option>
+                  <option value="NPD">НПД (самозанятый) 4%</option>
+                  <option value="USN6">УСН 6% (доходы)</option>
+                  <option value="USN15">УСН 15% (доходы-расходы)</option>
+                  <option value="OSN">ОСН (упрощённая модель)</option>
+                </select>
+              </div>
+              <div id="osnBox" class="input-group tax-toggle">
+                <label>НДС, % (ОСН)</label>
+                <input id="vatRate" type="number" min="0" max="20" step="1" value="20">
+              </div>
+            </div>
+          </div>
+
+          <div class="ctrls">
+            <button class="btn" id="calc">
+              <span>🤖</span> Рассчитать экономику
+            </button>
+            <button class="btn" id="compareBtn">
+              <span>📊</span> Сравнить маркетплейсы
+            </button>
+            <button class="btn sec" id="reset">
+              <span>🔄</span> Сбросить
+            </button>
+            <span class="badge" id="saved" style="display:none">Сохранено</span>
+          </div>
+          <div class="hint" style="margin-top: 16px;">Все тарифы указывайте самостоятельно. Для точных данных уточняйте параметры в личном кабинете маркетплейса.</div>
+        </div>
+
+        <div class="card">
+          <div class="summary">
+            <div class="kpi">
+              <div class="label">Прибыль на заказ</div>
+              <b id="kpiProfit">—</b>
+              <div class="label">после всех расходов и налогов</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Маржинальность</div>
+              <b id="kpiMargin">—</b>
+              <div class="label">от выручки после скидки</div>
+            </div>
+            <div class="kpi">
+              <div class="label">ROI</div>
+              <b id="kpiRoi">—</b>
+              <div class="label">рентабельность инвестиций</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Точка безубыточности</div>
+              <b id="kpiBreakEven">—</b>
+              <div class="label">заказов в месяц</div>
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="expensesChart"></canvas>
+          </div>
+
+          <div>
+            <table aria-label="Детализация расходов">
+              <thead>
+                <tr>
+                  <th>Статья расходов</th>
+                  <th>₽</th>
+                  <th>Детали</th>
+                </tr>
+              </thead>
+              <tbody id="details"></tbody>
+              <tfoot>
+                <tr>
+                  <td>Прибыль до налога</td>
+                  <td id="profitBT" class=""></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>Налог</td>
+                  <td id="tax"></td>
+                  <td id="taxComment" class="hint"></td>
+                </tr>
+                <tr>
+                  <td>Чистая прибыль</td>
+                  <td id="profitNT"></td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          
+          <div class="monthly-summary">
+            <div class="monthly-header">ИТОГИ ЗА МЕСЯЦ</div>
+            <div class="monthly-item">
+              <div class="label">Выручка</div>
+              <b id="monthlyRevenue">—</b>
+            </div>
+            <div class="monthly-item">
+              <div class="label">Прибыль</div>
+              <b id="monthlyProfit">—</b>
+            </div>
+            <div class="monthly-item">
+              <div class="label">Налоги</div>
+              <b id="monthlyTax">—</b>
+            </div>
+            <div class="monthly-item">
+              <div class="label">Рентабельность</div>
+              <b id="monthlyMargin">—</b>
+            </div>
+          </div>
+          
+          <div id="comparisonSection" class="comparison-section hidden">
+            <div class="comparison-header">
+              <h3>Сравнение маркетплейсов</h3>
+              <span class="badge">По указанным параметрам</span>
+            </div>
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Показатель</th>
+                  <th>Wildberries</th>
+                  <th>Ozon</th>
+                  <th>Яндекс Маркет</th>
+                </tr>
+              </thead>
+              <tbody id="comparisonBody"></tbody>
+            </table>
+            <div class="hint" style="margin-top: 16px;">Зелёным выделена наиболее выгодная площадка по каждому показателю</div>
+          </div>
+
+          <div class="ctrls" style="margin-top: 24px;">
+            <button class="btn sec" id="exportPdf">
+              <span>📄</span> Экспорт в PDF
+            </button>
+            <button class="btn sec" id="exportExcel">
+              <span>📊</span> Экспорт в Excel
+            </button>
+            <a href="https://chainagency.ru/" class="btn sec" target="_blank" style="text-decoration: none;">
+              <span>🏠</span> Главная страница
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-content hidden" id="productsTab">
+      <div class="card">
+        <div class="group">
+          <div class="group-header">
+            <div class="group-icon">📦</div>
+            <h3>Управление товарами</h3>
+          </div>
+          <div class="ctrls">
+            <button class="btn" id="addProduct">
+              <span>➕</span> Добавить товар
+            </button>
+          </div>
+          
+          <table aria-label="Список товаров">
+            <thead>
+              <tr>
+                <th>Товар</th>
+                <th>Цена</th>
+                <th>Себест.</th>
+                <th>Вес</th>
+                <th>Габариты</th>
+                <th>Действия</th>
+              </tr>
+            </thead>
+            <tbody id="productsList"></tbody>
+          </table>
+          
+          <div class="ctrls" style="margin-top: 20px;">
+            <button class="btn" id="calcProducts">
+              <span>🧮</span> Рассчитать общую экономику
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card">
+        <h3 style="margin-bottom: 20px;">Сводка по товарам</h3>
+        <div class="summary">
+          <div class="kpi">
+            <div class="label">Общая прибыль</div>
+            <b id="totalProfit">—</b>
+          </div>
+          <div class="kpi">
+            <div class="label">Средняя маржа</div>
+            <b id="avgMargin">—</b>
+          </div>
+          <div class="kpi">
+            <div class="label">Топ товар</div>
+            <b id="topProduct">—</b>
+          </div>
+          <div class="kpi">
+            <div class="label">Аутсайдер</div>
+            <b id="worstProduct">—</b>
+          </div>
+        </div>
+        
+        <div class="chart-container">
+          <canvas id="productsChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content hidden" id="dashboardTab">
+      <div class="card">
+        <h3>Анализ чувствительности</h3>
+        <div class="sensitivity-controls">
+          <div class="input-group">
+            <label>Цена продажи: <span id="priceValue">1990</span> ₽</label>
+            <input type="range" id="priceSensitivity" min="500" max="5000" step="10" value="1990" class="sensitivity-slider">
+          </div>
+          <div class="input-group">
+            <label>Количество заказов: <span id="ordersValue">1000</span> шт</label>
+            <input type="range" id="ordersSensitivity" min="100" max="5000" step="50" value="1000" class="sensitivity-slider">
+          </div>
+        </div>
+        
+        <div class="chart-container">
+          <canvas id="sensitivityChart"></canvas>
+        </div>
+      </div>
+      
+      <div class="dashboard-grid">
+        <div class="dashboard-card">
+          <h3><span>📈</span> Прогноз прибыли</h3>
+          <div class="chart-container" style="height: 250px;">
+            <canvas id="forecastChart"></canvas>
+          </div>
+        </div>
+        
+        <div class="dashboard-card">
+          <h3><span>📊</span> Распределение расходов</h3>
+          <div class="chart-container" style="height: 250px;">
+            <canvas id="distributionChart"></canvas>
+          </div>
+        </div>
+        
+        <div class="dashboard-card">
+          <h3><span>🎯</span> Точка безубыточности</h3>
+          <div class="chart-container" style="height: 250px;">
+            <canvas id="breakEvenChart"></canvas>
+          </div>
+        </div>
+        
+        <div class="dashboard-card">
+          <h3><span>🔄</span> Возвраты и потери</h3>
+          <div class="chart-container" style="height: 250px;">
+            <canvas id="returnsChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>© 2025 Chainagency — профессиональный калькулятор для маркетплейсов</div>
+      <div>Расчёты носят информационный характер. Рекомендуем консультацию с финансовым специалистом. <a href="https://chainagency.ru/">chainagency.ru</a></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="calculator-logic.min.js"></script>
+  <script src="chart-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
